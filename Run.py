@@ -42,21 +42,19 @@ def runA(datei):
 
 def runC(datei):
     """
-    Führt Code für Teilaufgabe c) aus - mit ebenenweisem Baumaufbau
+    Führt Code für Teilaufgabe c) aus - mit optimiertem k-ary Huffman-Baum
     """
     text = Filereader.giveText(datei)
     pearls = Filereader.giveLengthOfPearls(datei)
     letters = tc.Stringreader.getSigns(text)
-    leterKnots = tc.createLeterKnots(letters, len(pearls), pearls)
-    tree = []
-    root = tc.Knot_b.Knot_b(pearls)
-    root.maxSuccessor = len(pearls)
-    tree.append(root)
-    freeKnots = tree
-    while len(leterKnots) > 0:
-        tc.appendTreeByOne(freeKnots, leterKnots, pearls)
-    root.createCode()
-    length = tc.getLengtOfMessageInMM(tc.getFreqOfPearls(text, letters), pearls)
+    
+    # Verwendung des optimierten Huffman-Baumes
+    root = tc.buildOptimalTree(letters, len(pearls), pearls)
+    
+    # Berechnung der Länge mit den optimierten Codes
+    # Pass datei instead of pearls to match the function signature
+    length = tc.getLengtOfMessageInMM(tc.getFreqOfPearls(text, letters), datei)
+    
     return length, letters
     
     
