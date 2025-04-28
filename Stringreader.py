@@ -15,6 +15,5 @@ def getSigns(text):
                 if j == active:
                     l.freq = l.freq + 1
             listOfLeter.append(l)
-    #sort mit lambda ist nicht bekannt wie diese genau funktioniert. Sortiert in diesem Code jedoch die Buchstaben nach dem Attribut "freq"
     listOfLeter.sort(key=lambda x: x.freq, reverse=False)
     return listOfLeter
