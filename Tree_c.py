@@ -8,20 +8,7 @@ import itertools
 import copy
 import random
 
-def createLeterKnots(letters, maxSuccesor, pearls):
-    """
-    Erstellt list mit Knoten welche die Zeichen enthalten
-    """
-    leterKnots = []
-    for i in letters:
-        k = Knot_b.Knot_b(pearls)
-        k.maxSuccessor = maxSuccesor
-        k.successor.append(i)
-        k.value = i.freq
-        k.weighted_value = i.freq
-        leterKnots.append(k)
-    leterKnots.sort(key=lambda x: x.value, reverse=False)  # Sortiere aufsteigend nach Häufigkeit
-    return leterKnots
+
 
 def buildWeightedOptimalTree(letters, maxSuccesor, pearls):
     """
@@ -262,51 +249,6 @@ def generateCodes(node, current_code, pearls):
         child_code = current_code + [i]
         generateCodes(child, child_code, pearls)
 
-def calculateTotalLength(root, pearls, text, letters):
-    """
-    Berechnet die Gesamtlänge der codierten Nachricht
-    """
-    # Zuerst die Codes generieren
-    generateCodes(root, [], pearls)
-    
-    # Zähle, wie oft jedes Zeichen im Text vorkommt
-    char_freq = {}
-    for char in text:
-        char_freq[char] = char_freq.get(char, 0) + 1
-    
-    # Berechne die Länge basierend auf Häufigkeit und Codierung
-    messageLength = 0
-    for char, freq in char_freq.items():
-        letter = next((l for l in letters if l.leter == char), None)
-        if letter and letter.codierung:
-            # Berechne die Länge der Codierung für diesen Buchstaben
-            char_length = 0
-            for code_value in letter.codierung:
-                char_length += pearls[code_value]
-            
-            # Multipliziere mit der Häufigkeit
-            messageLength += char_length * freq
-    
-    return messageLength
-
-def codeMessage(text, letters):
-    """
-    Codiert die Nachricht
-    """
-    codierung = []
-    for i in range(len(text)):
-        for o in range(len(letters)):
-            if text[i] == letters[o].leter:
-                for j in letters[o].codierung:
-                    codierung.append(j)
-    return codierung
-
-def giveCode(letters):
-    """
-    Gibt die Codetabelle zurück
-    """
-    for i in letters:
-        i.giveContent()
 
 def createOptimalTree(text, pearls_lengths):
     """
@@ -340,3 +282,37 @@ def optimizedBuildTree(text, pearls):
     """
     root, letters = createOptimalTree(text, pearls)
     return root, letters
+
+def giveCode(letters):
+    """
+    Gibt die Codetabelle zurück
+    """
+    for i in letters:
+        i.giveContent()
+
+def calculateTotalLength(root, pearls, text, letters):
+    """
+    Berechnet die Gesamtlänge der codierten Nachricht
+    """
+    # Zuerst die Codes generieren
+    generateCodes(root, [], pearls)
+    
+    # Zähle, wie oft jedes Zeichen im Text vorkommt
+    char_freq = {}
+    for char in text:
+        char_freq[char] = char_freq.get(char, 0) + 1
+    
+    # Berechne die Länge basierend auf Häufigkeit und Codierung
+    messageLength = 0
+    for char, freq in char_freq.items():
+        letter = next((l for l in letters if l.leter == char), None)
+        if letter and letter.codierung:
+            # Berechne die Länge der Codierung für diesen Buchstaben
+            char_length = 0
+            for code_value in letter.codierung:
+                char_length += pearls[code_value]
+            
+            # Multipliziere mit der Häufigkeit
+            messageLength += char_length * freq
+    
+    return messageLength
